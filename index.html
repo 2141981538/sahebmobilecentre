@@ -1,0 +1,4799 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Saheb Mobile & Reparing Center
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================
+   ROOT — "Passbook Ledger" identity
+   Deep teal (banking trust) + marigold gold (local shop warmth)
+   on a warm parchment ground, set in serif display + mono data.
+===================================================== */
+
+    :root {
+
+      --bg: #f5f1e6;
+      --surface: #fffdf8;
+      --surface-alt: #eef1ee;
+
+      --ink: #17262c;
+      --muted: #6c7671;
+
+      --primary: #0f5c73;
+      --primary-dark: #0a3f4f;
+
+      --accent: #d69a2d;
+      --accent-dark: #a97919;
+      --accent-soft: #f5e6c3;
+
+      --danger: #b3392c;
+      --success: #2f7d52;
+
+      --border: #ddd2b8;
+
+      --shadow:
+        0 20px 50px rgba(15, 40, 50, .16);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'IBM Plex Sans', "Segoe UI", Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', "Consolas", monospace;
+
+    }
+
+
+    /* =====================================================
+   GLOBAL
+===================================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    html,
+    body {
+
+      margin: 0;
+
+      padding: 0;
+
+      width: 100%;
+
+      min-height: 100%;
+
+      font-family: var(--font-body);
+
+      background: var(--bg);
+
+      color: var(--ink);
+
+    }
+
+
+    button,
+    input,
+    select {
+
+      font-family: inherit;
+
+    }
+
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+    }
+
+
+    /* =====================================================
+   HEADER
+===================================================== */
+
+    .shop-header {
+
+      position: relative;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(135deg,
+          var(--primary-dark),
+          var(--primary) 60%,
+          #0c4f45);
+
+      color: white;
+
+      text-align: center;
+
+      padding: 26px 15px 24px;
+
+      box-shadow:
+        0 8px 26px rgba(0, 0, 0, .22);
+
+    }
+
+
+    .shop-seal {
+
+      position: absolute;
+
+      top: 16px;
+
+      right: 20px;
+
+      width: 56px;
+
+      height: 56px;
+
+      border-radius: 50%;
+
+      border: 2px dashed rgba(245, 230, 195, .55);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      transform: rotate(-9deg);
+
+      font-family: var(--font-mono);
+
+      color: var(--accent);
+
+      line-height: 1;
+
+    }
+
+    .shop-seal strong {
+      font-size: 16px;
+      letter-spacing: .04em;
+    }
+
+    .shop-seal span {
+      font-size: 7px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(245, 230, 195, .75);
+      margin-top: 3px;
+    }
+
+
+    .shop-name {
+
+      font-family: var(--font-display);
+
+      font-size: clamp(22px, 4vw, 33px);
+
+      font-weight: 700;
+
+      letter-spacing: .3px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+    .shop-address {
+
+      font-family: var(--font-mono);
+
+      font-size: clamp(10px, 2vw, 12.5px);
+
+      opacity: .88;
+
+      line-height: 1.6;
+
+      letter-spacing: .01em;
+
+    }
+
+
+    .shop-prop {
+
+      margin-top: 9px;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      color: var(--accent-soft);
+
+      letter-spacing: .02em;
+
+    }
+
+
+    .shop-whatsapp {
+
+      margin-top: 3px;
+
+      font-size: 12px;
+
+      font-family: var(--font-mono);
+
+      opacity: .85;
+
+    }
+
+
+    .header-line {
+
+      width: 90%;
+
+      max-width: 850px;
+
+      height: 1px;
+
+      background:
+        linear-gradient(90deg,
+          transparent,
+          rgba(214, 154, 45, .8),
+          transparent);
+
+      margin: 15px auto 0;
+
+    }
+
+
+    /* =====================================================
+   BACKGROUND AREA
+===================================================== */
+
+    .background-area {
+
+      min-height: calc(100vh - 190px);
+
+      padding: 50px 20px;
+
+      position: relative;
+
+      background:
+        linear-gradient(rgba(10, 34, 40, .82), rgba(10, 34, 40, .82)),
+        url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=80");
+
+      background-size: cover;
+
+      background-position: center;
+
+      background-attachment: fixed;
+
+    }
+
+
+    .background-area::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background: radial-gradient(circle at 18% 15%, rgba(214, 154, 45, .18), transparent 32%);
+
+    }
+
+
+    .main-container {
+
+      position: relative;
+
+      z-index: 2;
+
+      max-width: 1100px;
+
+      margin: auto;
+
+    }
+
+
+    /* =====================================================
+   HOME CARDS
+===================================================== */
+
+    .home-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 30px;
+
+    }
+
+
+    .home-card {
+
+      background: var(--surface);
+
+      border-radius: 14px;
+
+      padding: 36px;
+
+      min-height: 310px;
+
+      box-shadow: 0 25px 55px rgba(0, 0, 0, .3);
+
+      border: 1px solid rgba(255, 255, 255, .12);
+
+      border-top: 4px solid var(--accent);
+
+      display: flex;
+
+      flex-direction: column;
+
+      transition: .3s ease;
+
+    }
+
+
+    .home-card:hover {
+
+      transform:
+        translateY(-6px);
+
+      box-shadow:
+        0 32px 65px rgba(0, 0, 0, .35);
+
+    }
+
+
+    .card-icon {
+
+      width: 62px;
+
+      height: 62px;
+
+      border-radius: 50%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 28px;
+
+      background: var(--accent-soft);
+
+      border: 1px solid var(--accent);
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .home-card h2 {
+
+      margin: 0;
+
+      font-family: var(--font-display);
+
+      color: var(--primary-dark);
+
+      font-size: 25px;
+
+      font-weight: 600;
+
+    }
+
+
+    .home-card p {
+
+      color: var(--muted);
+
+      line-height: 1.7;
+
+      font-size: 14px;
+
+      flex: 1;
+
+      margin-top: 10px;
+
+    }
+
+
+    /* =====================================================
+   BUTTONS
+===================================================== */
+
+    .btn {
+
+      border: none;
+
+      border-radius: 8px;
+
+      padding: 13px 20px;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      letter-spacing: .04em;
+
+      text-transform: uppercase;
+
+      cursor: pointer;
+
+      transition: .25s;
+
+      font-family: var(--font-body);
+
+    }
+
+
+    .btn-primary {
+
+      color: white;
+
+      background:
+        linear-gradient(135deg,
+          var(--primary),
+          var(--primary-dark));
+
+    }
+
+
+    .btn-primary:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 22px rgba(15, 92, 115, .35);
+
+    }
+
+
+    .btn-green {
+
+      color: white;
+
+      background:
+        linear-gradient(135deg,
+          var(--success),
+          #1f5c3c);
+
+    }
+
+    .btn-green:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 10px 22px rgba(47, 125, 82, .35);
+
+    }
+
+
+    .btn-secondary {
+
+      color: var(--primary-dark);
+
+      background: var(--surface-alt);
+
+      border: 1px solid var(--border);
+
+    }
+
+    .btn-secondary:hover {
+
+      background: var(--accent-soft);
+
+      border-color: var(--accent);
+
+    }
+
+
+    .btn-danger {
+
+      color: white;
+
+      background: var(--danger);
+
+    }
+
+
+    .full-btn {
+
+      width: 100%;
+
+    }
+
+
+    /* =====================================================
+   PAGE
+===================================================== */
+
+    .page {
+
+      display: none;
+
+    }
+
+
+    .page.active {
+
+      display: block;
+
+    }
+
+
+    .page-wrapper {
+
+      max-width: 1800px;
+
+      margin: 30px auto;
+
+      padding: 0 18px;
+
+    }
+
+
+    .page-card {
+
+      background: var(--surface);
+
+      border-radius: 16px;
+
+      padding: 30px;
+
+      box-shadow: var(--shadow);
+
+      border-top: 4px solid var(--accent);
+
+    }
+
+
+    .page-title {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      margin-bottom: 26px;
+
+      padding-bottom: 18px;
+
+      border-bottom: 1px dashed var(--border);
+
+    }
+
+
+    .page-title h2 {
+
+      margin: 0;
+
+      font-family: var(--font-display);
+
+      font-weight: 600;
+
+      color: var(--primary-dark);
+
+      letter-spacing: .2px;
+
+    }
+
+
+    .page-title p {
+
+      margin: 6px 0 0;
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+    }
+
+
+    /*====================================
+DEVELOPER-BADSHAH
+=======================================*/
+
+
+
+    /* =====================================================
+   FORM
+===================================================== */
+
+    .form-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 16px;
+
+    }
+
+
+    .form-group {
+
+      min-width: 0;
+
+    }
+
+
+    .form-group.full {
+
+      grid-column: 1 / -1;
+
+    }
+
+
+    label {
+
+      display: block;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      margin-bottom: 7px;
+
+      color: var(--primary-dark);
+
+      text-transform: uppercase;
+
+      letter-spacing: .05em;
+
+    }
+
+
+    .required {
+
+      color: var(--danger);
+
+    }
+
+
+    input,
+    select {
+
+      width: 100%;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 8px;
+
+      padding: 12px 13px;
+
+      font-size: 14px;
+
+      background: var(--surface);
+
+      color: var(--ink);
+
+      transition: .2s;
+
+    }
+
+
+    input:focus,
+    select:focus {
+
+      outline: none;
+
+      border-color: var(--primary);
+
+      box-shadow:
+        0 0 0 3px rgba(15, 92, 115, .12);
+
+    }
+
+
+    .form-actions {
+
+      display: flex;
+
+      gap: 10px;
+
+      flex-wrap: wrap;
+
+      margin-top: 25px;
+
+    }
+
+
+    /* =====================================================
+   MESSAGES
+===================================================== */
+
+    .message {
+
+      padding: 13px 16px;
+
+      border-radius: 8px;
+
+      margin-bottom: 18px;
+
+      font-size: 13px;
+
+    }
+
+
+    .message.error {
+
+      color: #7d2318;
+
+      background: #fbeae7;
+
+      border:
+        1px solid #eab7ac;
+
+    }
+
+
+    .message.success {
+
+      color: #1c5236;
+
+      background: #e9f4ec;
+
+      border:
+        1px solid #b3d9c1;
+
+    }
+
+
+    .message ul {
+
+      margin:
+        7px 0 0;
+
+      padding-left: 20px;
+
+    }
+
+
+    /* =====================================================
+   LOGIN
+===================================================== */
+
+    .login-wrapper {
+
+      max-width: 460px;
+
+      margin: 40px auto;
+
+      padding: 0 18px;
+
+    }
+
+
+    .login-card {
+
+      background: var(--surface);
+
+      padding: 36px;
+
+      border-radius: 18px;
+
+      box-shadow: var(--shadow);
+
+      border-top: 4px solid var(--accent);
+
+    }
+
+
+    .login-logo {
+
+      width: 74px;
+
+      height: 74px;
+
+      border-radius: 50%;
+
+      margin: 0 auto 18px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 32px;
+
+      background:
+        linear-gradient(135deg,
+          var(--primary),
+          var(--primary-dark));
+
+      border: 3px solid var(--accent);
+
+      color: white;
+
+    }
+
+
+    .login-card h2 {
+
+      text-align: center;
+
+      margin: 0;
+
+      font-family: var(--font-display);
+
+      color: var(--primary-dark);
+
+      font-weight: 600;
+
+    }
+
+
+    .login-card .subtitle {
+
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: .1em;
+
+      font-family: var(--font-mono);
+
+      margin:
+        8px 0 25px;
+
+    }
+
+
+    /* CAPTCHA — styled as a ticket stub */
+
+    .captcha-box {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .captcha-text {
+
+      flex: 1;
+
+      height: 48px;
+
+      border-radius: 8px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      letter-spacing: 6px;
+
+      font-size: 21px;
+
+      font-weight: 600;
+
+      font-family: var(--font-mono);
+
+      color: var(--primary-dark);
+
+      border: 1.5px dashed var(--accent-dark);
+
+      background:
+        repeating-linear-gradient(135deg,
+          var(--accent-soft),
+          var(--accent-soft) 5px,
+          #efdca4 5px,
+          #efdca4 10px);
+
+      user-select: none;
+
+      text-decoration: line-through;
+
+    }
+
+
+    .refresh-captcha {
+
+      width: 48px;
+
+      height: 48px;
+
+      padding: 0;
+
+      margin: 0;
+
+      font-size: 19px;
+
+      border-radius: 50%;
+
+    }
+
+
+    /* =====================================================
+   OFFICIAL DASHBOARD
+===================================================== */
+
+    .search-box {
+
+      display: flex;
+
+      gap: 10px;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    .search-box input {
+
+      flex: 1;
+
+    }
+
+
+    .customer-count {
+
+      font-size: 12px;
+
+      color: var(--muted);
+
+      margin-bottom: 15px;
+
+      font-family: var(--font-mono);
+
+      text-transform: uppercase;
+
+      letter-spacing: .05em;
+
+    }
+
+
+    .customer-table-wrapper {
+
+      overflow-x: auto;
+      max-width: 100%;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 12px;
+
+    }
+
+
+
+    .customer-table {
+
+      width: 100%;
+
+      border-collapse: collapse;
+
+      min-width: 750px;
+
+      font-family: var(--font-mono);
+
+    }
+
+
+    .customer-table th {
+
+      background: var(--primary-dark);
+
+      color: var(--accent-soft);
+
+      font-size: 11px;
+
+      text-align: left;
+
+      padding: 13px;
+
+      text-transform: uppercase;
+
+      letter-spacing: .06em;
+
+      font-weight: 600;
+
+      border-bottom:
+        1px solid var(--primary-dark);
+
+    }
+
+
+    .customer-table td {
+
+      padding: 13px;
+
+      font-size: 13px;
+
+      border-bottom:
+        1px solid #ece4d2;
+
+    }
+
+
+    .customer-table tbody tr:nth-child(even) {
+
+      background: #f8f5ec;
+
+    }
+
+
+    .customer-table tr:hover td {
+
+      background: var(--accent-soft);
+
+    }
+
+
+    .table-actions {
+
+      display: flex;
+
+      gap: 6px;
+
+    }
+
+
+    .small-btn {
+
+      padding:
+        7px 10px;
+
+      border: none;
+
+      border-radius: 6px;
+
+      cursor: pointer;
+
+      font-size: 10.5px;
+
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+      letter-spacing: .04em;
+
+      font-family: var(--font-body);
+
+    }
+
+
+    .edit-btn {
+
+      color: white;
+
+      background: var(--primary);
+
+    }
+
+
+    .detail-btn {
+
+      color: white;
+
+      background: var(--success);
+
+    }
+
+
+    /* =====================================================
+   DETAIL MODAL
+===================================================== */
+
+    .modal {
+
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 1000;
+
+      background:
+        rgba(10, 25, 30, .72);
+
+      padding: 20px;
+
+      overflow-y: auto;
+
+    }
+
+
+    .modal.show {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+    }
+
+
+    .modal-content {
+
+      width: 100%;
+
+      max-width: 850px;
+
+      max-height: 90vh;
+
+      overflow-y: auto;
+
+      background: var(--surface);
+
+      border-radius: 16px;
+
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, .4);
+
+      border-top: 4px solid var(--accent);
+
+    }
+
+
+    .modal-header {
+
+      padding: 20px 24px;
+
+      border-bottom:
+        1px dashed var(--border);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+
+    .modal-header h3 {
+
+      margin: 0;
+
+      font-family: var(--font-display);
+
+      color: var(--primary-dark);
+
+      font-weight: 600;
+
+    }
+
+
+    .close-btn {
+
+      width: 36px;
+
+      height: 36px;
+
+      border: none;
+
+      border-radius: 50%;
+
+      cursor: pointer;
+
+      font-size: 19px;
+
+      background: var(--surface-alt);
+
+      color: var(--ink);
+
+    }
+
+    .close-btn:hover {
+      background: var(--accent-soft);
+    }
+
+
+    .modal-body {
+
+      padding: 24px;
+
+    }
+
+
+    .detail-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 14px;
+
+    }
+
+
+    .detail-item {
+
+      border:
+        1px solid var(--border);
+
+      background: var(--bg);
+
+      padding: 12px 13px;
+
+      border-radius: 8px;
+
+    }
+
+
+    .detail-label {
+
+      font-size: 9.5px;
+
+      text-transform: uppercase;
+
+      letter-spacing: .07em;
+
+      color: var(--muted);
+
+      font-weight: 700;
+
+      font-family: var(--font-mono);
+
+    }
+
+
+    .detail-value {
+
+      margin-top: 5px;
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      color: var(--ink);
+
+      font-family: var(--font-mono);
+
+      word-break: break-word;
+
+    }
+
+
+    .modal-actions {
+
+      display: flex;
+
+      gap: 10px;
+
+      flex-wrap: wrap;
+
+      margin-top: 22px;
+
+    }
+
+
+    /* =====================================================
+   LOADING
+===================================================== */
+
+    .loading {
+
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 2000;
+
+      background:
+        rgba(245, 241, 230, .88);
+
+      align-items: center;
+
+      justify-content: center;
+
+    }
+
+
+    .loading.show {
+
+      display: flex;
+
+    }
+
+
+    .loader-box {
+
+      background: var(--surface);
+
+      padding: 25px 35px;
+
+      border-radius: 14px;
+
+      box-shadow: var(--shadow);
+
+      text-align: center;
+
+      border-top: 3px solid var(--accent);
+
+    }
+
+
+    #loading-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+
+    .spinner {
+
+      width: 34px;
+
+      height: 34px;
+
+      border:
+        4px solid var(--accent-soft);
+
+      border-top-color:
+        var(--primary);
+
+      border-radius: 50%;
+
+      animation:
+        spin .8s linear infinite;
+
+      margin: auto auto 12px;
+
+    }
+
+
+    @keyframes spin {
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+
+    /* =====================================================
+   MOBILE
+===================================================== */
+
+    @media (max-width: 700px) {
+
+      .home-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+
+      .form-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+
+      .form-group.full {
+
+        grid-column: auto;
+
+      }
+
+
+      .detail-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+
+      .page-card {
+
+        padding: 20px;
+
+      }
+
+
+      .page-title {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+      }
+
+
+      .search-box {
+
+        flex-direction: column;
+
+      }
+
+
+      .background-area {
+
+        padding:
+          30px 15px;
+
+      }
+
+
+      .home-card {
+
+        padding: 25px;
+
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .shop-seal {
+        display: none;
+      }
+
+    }
+
+
+
+    /* =====================================================
+   OFFICIAL DASHBOARD / ANNAPURNA
+===================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .dashboard-option {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 36px 20px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--accent);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .dashboard-option:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 46px rgba(15, 40, 50, .2);
+    }
+
+    .dashboard-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .dashboard-option-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: .3px;
+    }
+
+    .dashboard-option-text {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* =====================================================
+       OTP AUTHENTICATION
+    ===================================================== */
+
+    .otp-panel { display: none; }
+    .otp-panel.show { display: block; }
+
+    .otp-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 31px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border: 3px solid var(--accent);
+      color: white;
+    }
+
+    .otp-title {
+      text-align: center;
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .otp-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 10px 0 22px;
+    }
+
+    .otp-input {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      padding-left: 20px;
+    }
+
+    .otp-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .otp-actions .btn { flex: 1; }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- ==================================================
+     SHOP HEADER
+=================================================== -->
+
+  <header class="shop-header">
+
+    <div class="shop-seal" aria-hidden="true">
+      <strong>SM</strong>
+      <span>Regd.</span>
+    </div>
+
+    <div class="shop-name">
+      SAHEB MOBILE &amp; REPARING CENTER
+    </div>
+
+    <div class="shop-address">
+      Samaspur Market, Kaliyaganj Road, Hemtabad,
+      Uttar Dinajpur, West Bengal, 733134
+    </div>
+
+    <div class="shop-prop">
+      Prop: Golam Yeasdani
+    </div>
+
+    <div class="shop-whatsapp">
+      WhatsApp No: 8145752098
+    </div>
+
+    <div class="header-line"></div>
+
+  </header>
+
+
+  <!-- ==================================================
+     HOME PAGE
+=================================================== -->
+
+  <section id="home-page" class="page active">
+
+    <div class="background-area">
+
+      <div class="main-container">
+
+        <div class="home-grid">
+
+
+          <!-- CUSTOMER CARD -->
+
+          <div class="home-card">
+
+            <div class="card-icon">
+              👤
+            </div>
+
+            <h2>
+              For Customers
+            </h2>
+
+            <p>
+              Register your customer information
+              securely and maintain your records
+              digitally.
+            </p>
+
+            <button class="btn btn-primary full-btn" onclick="openRegistration()">
+
+              Register a Customer
+
+            </button>
+
+          </div>
+
+
+          <!-- OFFICIAL CARD -->
+
+          <div class="home-card">
+
+            <div class="card-icon">
+              🔐
+            </div>
+
+            <h2>
+              Official Login
+            </h2>
+
+            <p>
+              Authorized officials can search,
+              update and view complete customer
+              information.
+            </p>
+
+            <button class="btn btn-green full-btn" onclick="openLogin()">
+
+              Official Login
+
+            </button>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+     REGISTRATION PAGE
+=================================================== -->
+
+  <section id="registration-page" class="page">
+
+    <div class="page-wrapper">
+
+      <div class="page-card">
+
+
+        <div class="page-title">
+
+          <div>
+
+            <h2>
+              Register a Customer
+            </h2>
+
+            <p>
+              Enter the customer's information carefully.
+            </p>
+
+          </div>
+
+          <button class="btn btn-secondary" onclick="goHome()">
+
+            ← Back
+
+          </button>
+
+        </div>
+
+
+        <div id="registration-message"></div>
+
+
+        <form id="registration-form" onsubmit="submitRegistration(event)">
+
+
+          <div class="form-grid" id="registration-fields">
+
+          </div>
+
+
+          <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+
+              Register Customer
+
+            </button>
+
+
+            <button type="button" class="btn btn-secondary" onclick="resetRegistration()">
+
+              Reset
+
+            </button>
+
+
+            <button type="button" class="btn btn-secondary" onclick="goHome()">
+
+              ← Back
+
+            </button>
+
+          </div>
+
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+     LOGIN PAGE
+=================================================== -->
+
+  <section id="login-page" class="page">
+
+    <div class="login-wrapper">
+
+      <div class="login-card">
+
+        <div class="login-logo">
+          🔐
+        </div>
+
+        <h2>
+          Official Login
+        </h2>
+
+        <div class="subtitle">
+          Authorized access only
+        </div>
+
+
+        <div id="login-message"></div>
+
+
+        <form onsubmit="submitLogin(event)">
+
+
+          <div class="form-group">
+
+            <label>
+              Username
+            </label>
+
+            <input type="text" id="login-username" autocomplete="username" placeholder="Enter username" required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Password
+            </label>
+
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter password"
+              required>
+
+          </div>
+
+
+          <label>
+            CAPTCHA
+          </label>
+
+
+          <div class="captcha-box">
+
+            <div id="captcha-text" class="captcha-text">
+            </div>
+
+            <button type="button" class="btn btn-secondary refresh-captcha" onclick="generateCaptcha()">
+
+              ↻
+
+            </button>
+
+          </div>
+
+
+          <input type="text" id="captcha-input" placeholder="Enter CAPTCHA" autocomplete="off" required>
+
+
+          <button type="submit" class="btn btn-green full-btn" style="margin-top:16px;">
+
+            Login
+
+          </button>
+
+
+          <button type="button" class="btn btn-secondary full-btn" onclick="goHome()" style="margin-top:10px;">
+
+            ← Back
+
+          </button>
+
+
+        
+        </form>
+
+        <!-- OTP VERIFICATION PANEL -->
+        <div id="otp-panel" class="otp-panel">
+
+          <div class="otp-icon">✉</div>
+
+          <h2 class="otp-title">Verify OTP</h2>
+
+          <div class="otp-subtitle">
+            A 6-digit OTP has been sent to
+            <strong id="otp-email">your registered email</strong>.<br>
+            The OTP is valid for 5 minutes.
+          </div>
+
+          <div id="otp-message"></div>
+
+          <div class="form-group">
+            <label for="login-otp">Enter OTP</label>
+            <input
+              type="text"
+              id="login-otp"
+              class="otp-input"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"
+            >
+          </div>
+
+          <div class="otp-actions">
+            <button type="button" class="btn btn-green" onclick="verifyOTP()">
+              Verify OTP
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="cancelOTP()">
+              Cancel
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+     OFFICIAL DASHBOARD
+=================================================== -->
+  <section id="official-dashboard-page" class="page">
+    <div class="page-wrapper">
+      <div class="page-card">
+        <div class="page-title">
+          <div>
+            <h2>OFFICIAL DASHBOARD</h2>
+            <p>Select the system you want to open.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <button class="dashboard-option" onclick="openIndusind()">
+            <div class="dashboard-icon">🏦</div>
+            <div class="dashboard-option-title">INDUSIND BANK</div>
+            <div class="dashboard-option-text">Official Login Banking System</div>
+          </button>
+
+          <button class="dashboard-option" onclick="openAnnapurna()">
+            <div class="dashboard-icon">📋</div>
+            <div class="dashboard-option-title">ANNAPURNA LIST</div>
+            <div class="dashboard-option-text">Hemtabad Annapurna List</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================
+     INDUSIND BANK
+     OFFICIAL LOGIN BANKING SYSTEM
+=================================================== -->
+
+
+
+  <!-- ==================================================
+     ANNAPURNA LIST
+     HEMTABAD SHEET
+=================================================== -->
+  <section id="annapurna-page" class="page">
+    <div class="page-wrapper">
+      <div class="page-card">
+        <div class="page-title">
+          <div>
+            <h2>HEMTABAD ANNAPURNA LIST</h2>
+            <p>Search records from the <strong>Hemtabad</strong> sheet.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="backToDashboard()">← Dashboard</button>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+          </div>
+        </div>
+
+        <div id="annapurna-message"></div>
+
+        <div class="search-box" style="flex-wrap:wrap;">
+          <select id="annapurna-column"
+            style="min-width:220px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);">
+            <option value="ALL">ALL COLUMNS</option>
+          </select>
+          <input type="text" id="annapurna-search" placeholder="Search Annapurna List"
+            onkeydown="annapurnaSearchEnter(event)">
+          <button class="btn btn-primary" onclick="searchAnnapurna()">🔍 Search</button>
+          <button class="btn btn-secondary" onclick="loadAnnapurna()">All</button>
+        </div>
+
+        <div class="customer-count" id="annapurna-count"></div>
+
+        <div class="customer-table-wrapper">
+          <table class="customer-table">
+            <thead id="annapurna-table-head"></thead>
+            <tbody id="annapurna-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="indusind-page" class="page">
+
+    <div class="page-wrapper">
+
+      <div class="page-card">
+
+
+        <div class="page-title">
+
+          <div>
+
+            <h2>
+              INDUSIND BANK — OFFICIAL LOGIN BANKING SYSTEM
+            </h2>
+
+            <p>
+              Official banking customer management system.
+            </p>
+
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="backToDashboard()">← Dashboard</button>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+          </div>
+
+        </div>
+
+
+        <div id="official-message"></div>
+
+
+        <div class="search-box">
+
+          <input type="text" id="customer-search" placeholder="Search by Name, Mobile Number or Account No"
+            onkeydown="searchEnter(event)">
+
+          <button class="btn btn-primary" onclick="searchCustomers()">
+
+            🔍 Search
+
+          </button>
+
+          <button class="btn btn-secondary" onclick="loadCustomers()">
+
+            All
+
+          </button>
+
+        </div>
+
+
+        <div class="customer-count" id="customer-count">
+        </div>
+
+
+        <div class="customer-table-wrapper">
+
+          <table class="customer-table">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  Account No
+                </th>
+
+                <th>
+                  Full Name
+                </th>
+
+                <th>
+                  Mobile
+                </th>
+
+                <th>
+                  IFSC
+                </th>
+
+                <th>
+                  Branch
+                </th>
+
+                <th>
+                  Actions
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody id="customer-table-body">
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================================================
+     DETAIL MODAL
+=================================================== -->
+
+  <div id="detail-modal" class="modal">
+
+    <div class="modal-content">
+
+
+      <div class="modal-header">
+
+        <h3>
+          Customer Details
+        </h3>
+
+        <button class="close-btn" onclick="closeDetail()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div class="detail-grid" id="detail-content">
+        </div>
+
+
+        <div class="modal-actions">
+
+          <button class="btn btn-green" onclick="downloadPDF()">
+
+            📄 Download A4 PDF
+
+          </button>
+
+
+          <button class="btn btn-primary" onclick="openUpdateFromDetail()">
+
+            ✏️ Update
+
+          </button>
+
+
+          <button class="btn btn-secondary" onclick="closeDetail()">
+
+            Close
+
+          </button>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================
+     UPDATE MODAL
+=================================================== -->
+
+  <div id="update-modal" class="modal">
+
+    <div class="modal-content">
+
+
+      <div class="modal-header">
+
+        <h3>
+          Update Customer
+        </h3>
+
+        <button class="close-btn" onclick="closeUpdate()">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div id="update-message"></div>
+
+
+        <form id="update-form" onsubmit="submitUpdate(event)">
+
+          <div class="form-grid" id="update-fields">
+          </div>
+
+          <div class="form-group full" style="margin-top:6px;">
+
+            <label>Customer Photo <span style="text-transform:none;font-weight:500;color:var(--muted);">(optional)</span></label>
+
+            <input type="file" id="update-photo" accept="image/*">
+
+            <div id="update-photo-note" style="margin-top:6px;font-size:12px;color:var(--muted);"></div>
+
+          </div>
+
+
+          <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+
+              Update Customer
+
+            </button>
+
+
+            <button type="button" class="btn btn-secondary" onclick="closeUpdate()">
+
+              Cancel
+
+            </button>
+
+          </div>
+
+        </form>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================
+     LOADING
+=================================================== -->
+
+  <div id="loading" class="loading">
+
+    <div class="loader-box">
+
+      <div class="spinner"></div>
+
+      <div id="loading-text">
+        Please wait...
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+
+    /* =====================================================
+       FIELD DEFINITIONS
+    ===================================================== */
+
+    const FIELDS = [
+
+      {
+        key: 'accountNo',
+        label: 'Account No',
+        type: 'text',
+        required: true,
+        maxlength: 12,
+        inputmode: 'numeric',
+        placeholder: '12 digit Account Number'
+      },
+
+      {
+        key: 'ifscCode',
+        label: 'IFSC Code',
+        type: 'text',
+        required: true,
+        value: 'INDB0000728',
+        readonly: true
+      },
+
+      {
+        key: 'branchName',
+        label: 'Branch Name',
+        type: 'text',
+        required: true,
+        value: 'BAROBISHA',
+        readonly: true
+      },
+
+      {
+        key: 'fullName',
+        label: 'Full Name',
+        type: 'text',
+        required: true,
+        placeholder: 'Enter Full Name'
+      },
+
+      {
+        key: 'dob',
+        label: 'Date of Birth',
+        type: 'date',
+        required: true
+      },
+
+      {
+        key: 'aadhaarNo',
+        label: 'Aadhaar No',
+        type: 'text',
+        required: true,
+        maxlength: 12,
+        inputmode: 'numeric',
+        placeholder: '12 digit Aadhaar Number'
+      },
+
+      {
+        key: 'guardianName',
+        label: 'Guardian Name',
+        type: 'text',
+        required: true,
+        placeholder: 'Enter Guardian Name'
+      },
+
+      {
+        key: 'relationship',
+        label: 'Relationship with Guardian',
+        type: 'select',
+        required: true,
+        options: [
+          'Father',
+          'Mother',
+          'Husband',
+          'Wife',
+          'Son',
+          'Daughter',
+          'Legal Guardian',
+          'Other'
+        ]
+      },
+
+      {
+        key: 'gender',
+        label: 'Gender',
+        type: 'select',
+        required: true,
+        options: [
+          'Male',
+          'Female',
+          'Other'
+        ]
+      },
+
+      {
+        key: 'mobileNumber',
+        label: 'Mobile Number',
+        type: 'text',
+        required: true,
+        maxlength: 10,
+        inputmode: 'numeric',
+        placeholder: '10 digit Mobile Number'
+      },
+
+      {
+        key: 'village',
+        label: 'Village/Town',
+        type: 'text',
+        required: true,
+        placeholder: 'Village or Town'
+      },
+
+      {
+        key: 'postOffice',
+        label: 'Post Office',
+        type: 'text',
+        required: true,
+        placeholder: 'Post Office'
+      },
+
+      {
+        key: 'policeStation',
+        label: 'Police Station',
+        type: 'text',
+        required: true,
+        placeholder: 'Police Station'
+      },
+
+      {
+        key: 'district',
+        label: 'District',
+        type: 'text',
+        required: true,
+        placeholder: 'District'
+      },
+
+      {
+        key: 'state',
+        label: 'State',
+        type: 'text',
+        required: true,
+        placeholder: 'State'
+      },
+
+      {
+        key: 'pinCode',
+        label: 'PIN Code',
+        type: 'text',
+        required: true,
+        maxlength: 6,
+        inputmode: 'numeric',
+        placeholder: '6 digit PIN Code'
+      }
+
+    ];
+
+
+    /* =====================================================
+       STATE
+    ===================================================== */
+
+    let captchaAnswer = '';
+
+    let loggedIn = false;
+
+    let currentCustomer = null;
+
+    let otpToken = '';
+
+
+    /* =====================================================
+       INITIALIZE
+    ===================================================== */
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      function () {
+
+        buildForm(
+          'registration-fields',
+          'register'
+        );
+
+        buildForm(
+          'update-fields',
+          'update'
+        );
+
+        generateCaptcha();
+
+        document
+          .getElementById('customer-search')
+          .addEventListener(
+            'input',
+            function () {
+
+              if (
+                this.value.trim() === ''
+              ) {
+
+                loadCustomers();
+
+              }
+
+            }
+          );
+
+      }
+    );
+
+
+    /* =====================================================
+       BUILD FORM
+    ===================================================== */
+
+    function buildForm(containerId, prefix) {
+
+      const container =
+        document.getElementById(containerId);
+
+      container.innerHTML = '';
+
+
+      FIELDS.forEach(function (field) {
+
+        const group =
+          document.createElement('div');
+
+        group.className =
+          'form-group';
+
+
+        const label =
+          document.createElement('label');
+
+        label.setAttribute(
+          'for',
+          prefix + '-' + field.key
+        );
+
+
+        label.innerHTML =
+          field.label +
+          (
+            field.required
+              ? ' <span class="required">*</span>'
+              : ''
+          );
+
+
+        group.appendChild(label);
+
+
+        let element;
+
+
+        if (field.type === 'select') {
+
+          element =
+            document.createElement('select');
+
+          element.innerHTML =
+            '<option value="">Select ' +
+            field.label +
+            '</option>';
+
+
+          field.options.forEach(
+            function (option) {
+
+              const opt =
+                document.createElement('option');
+
+              opt.value = option;
+
+              opt.textContent = option;
+
+              element.appendChild(opt);
+
+            }
+          );
+
+        } else {
+
+          element =
+            document.createElement('input');
+
+          element.type =
+            field.type;
+
+        }
+
+
+        element.id =
+          prefix + '-' + field.key;
+
+        element.name =
+          field.key;
+
+
+        if (field.placeholder) {
+
+          element.placeholder =
+            field.placeholder;
+
+        }
+
+
+        if (field.required) {
+
+          element.required = true;
+
+        }
+
+
+        if (field.maxlength) {
+
+          element.maxLength =
+            field.maxlength;
+
+        }
+
+
+        if (field.inputmode) {
+
+          element.inputMode =
+            field.inputmode;
+
+        }
+
+
+        if (field.value !== undefined) {
+
+          element.setAttribute(
+            'value',
+            field.value
+          );
+
+          element.value =
+            field.value;
+
+        }
+
+
+        if (field.readonly) {
+
+          element.readOnly = true;
+
+          element.tabIndex = -1;
+
+          element.style.background =
+            'var(--surface-alt)';
+
+          element.style.cursor =
+            'not-allowed';
+
+        }
+
+
+        if (
+          ['aadhaarNo',
+            'mobileNumber',
+            'pinCode',
+            'accountNo']
+            .includes(field.key)
+        ) {
+
+          element.addEventListener(
+            'input',
+            function () {
+
+              this.value =
+                this.value.replace(
+                  /\D/g,
+                  ''
+                );
+
+            }
+          );
+
+        }
+
+
+        if (field.key === 'ifscCode') {
+
+          element.addEventListener(
+            'input',
+            function () {
+
+              this.value =
+                this.value
+                  .toUpperCase()
+                  .replace(/\s/g, '');
+
+            }
+          );
+
+        }
+
+
+        if (field.key === 'pinCode') {
+
+          element.addEventListener(
+            'input',
+            function () {
+
+              if (
+                this.value.length === 6
+              ) {
+
+                autoFillLocation(
+                  prefix,
+                  this.value
+                );
+
+              } else {
+
+                clearLocationFields(
+                  prefix
+                );
+
+              }
+
+            }
+          );
+
+        }
+
+
+        group.appendChild(element);
+
+        container.appendChild(group);
+
+      });
+
+    }
+
+
+    /* =====================================================
+       PIN CODE → DISTRICT / STATE AUTO DETECT
+    ===================================================== */
+
+    function autoFillLocation(prefix, pin) {
+
+      const districtEl =
+        document.getElementById(
+          prefix + '-district'
+        );
+
+      const stateEl =
+        document.getElementById(
+          prefix + '-state'
+        );
+
+      if (!districtEl || !stateEl) {
+
+        return;
+
+      }
+
+      districtEl.value = 'Detecting...';
+      stateEl.value = 'Detecting...';
+
+      fetch(
+        'https://api.postalpincode.in/pincode/' +
+        pin
+      )
+        .then(
+          function (res) {
+
+            return res.json();
+
+          }
+        )
+        .then(
+          function (data) {
+
+            if (
+              Array.isArray(data) &&
+              data[0] &&
+              data[0].Status === 'Success' &&
+              data[0].PostOffice &&
+              data[0].PostOffice.length
+            ) {
+
+              const po =
+                data[0].PostOffice[0];
+
+              districtEl.value =
+                po.District || '';
+
+              stateEl.value =
+                po.State || '';
+
+            } else {
+
+              districtEl.value = '';
+
+              stateEl.value = '';
+
+            }
+
+          }
+        )
+        .catch(
+          function () {
+
+            districtEl.value = '';
+
+            stateEl.value = '';
+
+          }
+        );
+
+    }
+
+
+    function clearLocationFields(prefix) {
+
+      const districtEl =
+        document.getElementById(
+          prefix + '-district'
+        );
+
+      const stateEl =
+        document.getElementById(
+          prefix + '-state'
+        );
+
+      if (
+        districtEl &&
+        districtEl.value === 'Detecting...'
+      ) {
+
+        districtEl.value = '';
+
+      }
+
+      if (
+        stateEl &&
+        stateEl.value === 'Detecting...'
+      ) {
+
+        stateEl.value = '';
+
+      }
+
+    }
+
+
+    /* =====================================================
+       PAGE NAVIGATION
+    ===================================================== */
+
+    function showPage(pageId) {
+
+      document
+        .querySelectorAll('.page')
+        .forEach(
+          function (page) {
+
+            page.classList.remove(
+              'active'
+            );
+
+          }
+        );
+
+
+      document
+        .getElementById(pageId)
+        .classList.add('active');
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+
+    }
+
+
+    function goHome() {
+
+      if (loggedIn) {
+
+        loggedIn = false;
+
+      }
+
+
+      showPage('home-page');
+
+      clearMessage(
+        'registration-message'
+      );
+
+      clearMessage(
+        'login-message'
+      );
+
+    }
+
+
+    function openRegistration() {
+
+      showPage(
+        'registration-page'
+      );
+
+    }
+
+
+    function openLogin() {
+
+      showPage(
+        'login-page'
+      );
+
+      document
+        .getElementById('login-username')
+        .focus();
+
+    }
+
+
+    /* =====================================================
+       LOADING
+    ===================================================== */
+
+    function showLoading(text) {
+
+      document
+        .getElementById('loading-text')
+        .textContent =
+        text || 'Please wait...';
+
+
+      document
+        .getElementById('loading')
+        .classList.add('show');
+
+    }
+
+
+    function hideLoading() {
+
+      document
+        .getElementById('loading')
+        .classList.remove('show');
+
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ===================================================== */
+
+    function showMessage(
+      elementId,
+      type,
+      message
+    ) {
+
+      const el =
+        document.getElementById(
+          elementId
+        );
+
+
+      el.innerHTML =
+        '<div class="message ' +
+        type +
+        '">' +
+        message +
+        '</div>';
+
+    }
+
+
+    function showErrors(
+      elementId,
+      errors
+    ) {
+
+      const html =
+        '<div class="message error">' +
+        '<strong>Please fix the following:</strong>' +
+        '<ul>' +
+        errors
+          .map(
+            function (error) {
+
+              return '<li>' +
+                escapeHtml(error) +
+                '</li>';
+
+            }
+          )
+          .join('') +
+        '</ul>' +
+        '</div>';
+
+
+      document
+        .getElementById(elementId)
+        .innerHTML = html;
+
+    }
+
+
+    function clearMessage(elementId) {
+
+      const el =
+        document.getElementById(
+          elementId
+        );
+
+      if (el) {
+
+        el.innerHTML = '';
+
+      }
+
+    }
+
+
+    /* =====================================================
+       FORM OBJECT
+    ===================================================== */
+
+    function getFormData(formId) {
+
+      const form =
+        document.getElementById(formId);
+
+      const data = {};
+
+
+      FIELDS.forEach(
+        function (field) {
+
+          const el =
+            form.querySelector(
+              '[name="' +
+              field.key +
+              '"]'
+            );
+
+
+          data[field.key] =
+            el
+              ? el.value.trim()
+              : '';
+
+        }
+      );
+
+
+      return data;
+
+    }
+
+
+    /* =====================================================
+       CLIENT VALIDATION
+    ===================================================== */
+
+    function validateForm(data) {
+
+      const errors = [];
+
+
+      FIELDS.forEach(
+        function (field) {
+
+          if (
+            field.required &&
+            !String(
+              data[field.key] || ''
+            ).trim()
+          ) {
+
+            errors.push(
+              field.label +
+              ' is required.'
+            );
+
+          }
+
+        }
+      );
+
+
+      if (
+        data.accountNo &&
+        !/^\d{12}$/
+          .test(data.accountNo)
+      ) {
+
+        errors.push(
+          'Account No must contain exactly 12 digits.'
+        );
+
+      }
+
+
+      if (
+        data.ifscCode &&
+        !/^[A-Z]{4}0[A-Z0-9]{6}$/
+          .test(data.ifscCode)
+      ) {
+
+        errors.push(
+          'Enter a valid IFSC Code.'
+        );
+
+      }
+
+
+      if (
+        data.aadhaarNo &&
+        !/^\d{12}$/
+          .test(data.aadhaarNo)
+      ) {
+
+        errors.push(
+          'Aadhaar No must contain exactly 12 digits.'
+        );
+
+      }
+
+
+      if (
+        data.mobileNumber &&
+        !/^[6-9]\d{9}$/
+          .test(data.mobileNumber)
+      ) {
+
+        errors.push(
+          'Mobile Number must contain exactly 10 digits and start with 6–9.'
+        );
+
+      }
+
+
+      if (
+        data.pinCode &&
+        !/^\d{6}$/
+          .test(data.pinCode)
+      ) {
+
+        errors.push(
+          'PIN Code must contain exactly 6 digits.'
+        );
+
+      }
+
+
+      if (data.dob) {
+
+        const dob =
+          new Date(data.dob);
+
+        const today =
+          new Date();
+
+
+        if (
+          isNaN(dob.getTime())
+        ) {
+
+          errors.push(
+            'Invalid Date of Birth.'
+          );
+
+        } else if (
+          dob > today
+        ) {
+
+          errors.push(
+            'Date of Birth cannot be in the future.'
+          );
+
+        }
+
+      }
+
+
+      return errors;
+
+    }
+
+
+    /* =====================================================
+       REGISTRATION
+    ===================================================== */
+
+    function submitRegistration(event) {
+
+      event.preventDefault();
+
+
+      clearMessage(
+        'registration-message'
+      );
+
+
+      const data =
+        getFormData(
+          'registration-form'
+        );
+
+
+      const errors =
+        validateForm(data);
+
+
+      if (errors.length > 0) {
+
+        showErrors(
+          'registration-message',
+          errors
+        );
+
+        return;
+
+      }
+
+
+      showLoading(
+        'Registering customer...'
+      );
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function (response) {
+
+            hideLoading();
+
+
+            if (
+              response.success
+            ) {
+
+              showMessage(
+                'registration-message',
+                'success',
+                escapeHtml(
+                  response.message
+                )
+              );
+
+
+              document
+                .getElementById(
+                  'registration-form'
+                )
+                .reset();
+
+
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+              });
+
+
+            } else {
+
+              showErrors(
+                'registration-message',
+                response.errors ||
+                ['Registration failed.']
+              );
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function (error) {
+
+            hideLoading();
+
+            showMessage(
+              'registration-message',
+              'error',
+              'Error: ' +
+              escapeHtml(
+                error.message
+              )
+            );
+
+          }
+        )
+
+        .createCustomer(data);
+
+    }
+
+
+    /* =====================================================
+       RESET REGISTRATION
+    ===================================================== */
+
+    function resetRegistration() {
+
+      document
+        .getElementById(
+          'registration-form'
+        )
+        .reset();
+
+
+      clearMessage(
+        'registration-message'
+      );
+
+    }
+
+
+    /* =====================================================
+       CAPTCHA
+    ===================================================== */
+
+    function generateCaptcha() {
+
+      const characters =
+        'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+
+
+      let result = '';
+
+
+      for (
+        let i = 0;
+        i < 6;
+        i++
+      ) {
+
+        result +=
+          characters.charAt(
+            Math.floor(
+              Math.random() *
+              characters.length
+            )
+          );
+
+      }
+
+
+      captchaAnswer =
+        result.toUpperCase();
+
+
+      document
+        .getElementById(
+          'captcha-text'
+        )
+        .textContent =
+        result;
+
+
+      document
+        .getElementById(
+          'captcha-input'
+        )
+        .value = '';
+
+    }
+
+
+    /* =====================================================
+       LOGIN
+    ===================================================== */
+
+    function submitLogin(event) {
+
+      event.preventDefault();
+
+      clearMessage('login-message');
+      clearMessage('otp-message');
+
+      const username =
+        document.getElementById('login-username').value.trim();
+
+      const password =
+        document.getElementById('login-password').value;
+
+      const captcha =
+        document.getElementById('captcha-input').value
+          .trim()
+          .toUpperCase();
+
+      if (!username) {
+        showMessage('login-message', 'error', 'Username is required.');
+        return;
+      }
+
+      if (!password) {
+        showMessage('login-message', 'error', 'Password is required.');
+        return;
+      }
+
+      if (!captcha) {
+        showMessage('login-message', 'error', 'CAPTCHA is required.');
+        return;
+      }
+
+      if (captcha !== captchaAnswer) {
+        showMessage('login-message', 'error', 'Incorrect CAPTCHA.');
+        generateCaptcha();
+        return;
+      }
+
+      showLoading('Verifying username, password and CAPTCHA...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+
+          hideLoading();
+
+          if (response.success && response.otpRequired) {
+
+            otpToken = response.otpToken || '';
+
+            document.getElementById('otp-email').textContent =
+              response.maskedEmail || 'your registered email';
+
+            document.getElementById('login-username').disabled = true;
+            document.getElementById('login-password').disabled = true;
+            document.getElementById('captcha-input').disabled = true;
+
+            const loginForm = document.querySelector('#login-page form');
+
+            if (loginForm) loginForm.style.display = 'none';
+
+            document.getElementById('otp-panel').classList.add('show');
+
+            showMessage(
+              'otp-message',
+              'success',
+              'OTP sent successfully. Please check your email.'
+            );
+
+            document.getElementById('login-otp').focus();
+
+          } else {
+
+            showMessage(
+              'login-message',
+              'error',
+              escapeHtml(response.message || 'Login failed.')
+            );
+
+            generateCaptcha();
+          }
+        })
+        .withFailureHandler(function (error) {
+
+          hideLoading();
+
+          showMessage(
+            'login-message',
+            'error',
+            'Login error: ' + escapeHtml(error.message)
+          );
+
+          generateCaptcha();
+        })
+        .verifyLogin(
+          username,
+          password,
+          captcha,
+          captchaAnswer
+        );
+    }
+
+
+    function verifyOTP() {
+
+      clearMessage('otp-message');
+
+      const otp =
+        document.getElementById('login-otp').value.trim();
+
+      if (!otp) {
+        showMessage('otp-message', 'error', 'Please enter the OTP.');
+        return;
+      }
+
+      if (!/^\d{6}$/.test(otp)) {
+        showMessage(
+          'otp-message',
+          'error',
+          'OTP must contain exactly 6 digits.'
+        );
+        return;
+      }
+
+      if (!otpToken) {
+        showMessage(
+          'otp-message',
+          'error',
+          'OTP session expired. Please login again.'
+        );
+        return;
+      }
+
+      showLoading('Verifying OTP...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+
+          hideLoading();
+
+          if (response.success) {
+
+            loggedIn = true;
+            otpToken = '';
+
+            document.getElementById('login-username').disabled = false;
+            document.getElementById('login-password').disabled = false;
+            document.getElementById('captcha-input').disabled = false;
+
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('captcha-input').value = '';
+            document.getElementById('login-otp').value = '';
+
+            const loginForm = document.querySelector('#login-page form');
+
+            if (loginForm) loginForm.style.display = '';
+
+            document.getElementById('otp-panel').classList.remove('show');
+
+            showPage('official-dashboard-page');
+
+          } else {
+
+            showMessage(
+              'otp-message',
+              'error',
+              escapeHtml(response.message || 'OTP verification failed.')
+            );
+
+            document.getElementById('login-otp').select();
+          }
+        })
+        .withFailureHandler(function (error) {
+
+          hideLoading();
+
+          showMessage(
+            'otp-message',
+            'error',
+            'OTP verification error: ' + escapeHtml(error.message)
+          );
+        })
+        .verifyLoginOTP(
+          otpToken,
+          otp
+        );
+    }
+
+
+    function cancelOTP() {
+
+      otpToken = '';
+
+      document.getElementById('login-otp').value = '';
+
+      document.getElementById('login-username').disabled = false;
+      document.getElementById('login-password').disabled = false;
+      document.getElementById('captcha-input').disabled = false;
+
+      const loginForm = document.querySelector('#login-page form');
+
+      if (loginForm) loginForm.style.display = '';
+
+      document.getElementById('otp-panel').classList.remove('show');
+
+      clearMessage('otp-message');
+      clearMessage('login-message');
+
+      generateCaptcha();
+    }
+
+
+    /* =====================================================
+       OFFICIAL DASHBOARD NAVIGATION
+    ===================================================== */
+    function openIndusind() {
+      if (!loggedIn) return;
+      showPage('indusind-page');
+      loadCustomers();
+    }
+
+    function openAnnapurna() {
+      if (!loggedIn) return;
+      showPage('annapurna-page');
+      loadAnnapurnaHeaders();
+      loadAnnapurna();
+    }
+
+    function backToDashboard() {
+      if (!loggedIn) return;
+      showPage('official-dashboard-page');
+    }
+
+    function annapurnaSearchEnter(event) {
+      if (event.key === 'Enter') searchAnnapurna();
+    }
+    function loadAnnapurnaHeaders() {
+      google.script.run
+        .withSuccessHandler(function (headers) {
+          const select = document.getElementById('annapurna-column');
+          select.innerHTML = '<option value="ALL">ALL COLUMNS</option>';
+          headers.forEach(function (header) {
+            const option = document.createElement('option');
+            option.value = header;
+            option.textContent = header;
+            select.appendChild(option);
+          });
+        })
+        .withFailureHandler(function (error) {
+          showMessage('annapurna-message', 'error', 'Error: ' + escapeHtml(error.message));
+        })
+        .getAnnapurnaHeaders();
+    }
+
+    function loadAnnapurna() {
+      if (!loggedIn) return;
+
+      showLoading('Loading Hemtabad Annapurna List...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          hideLoading();
+          if (response.success) {
+            renderAnnapurna(response.headers, response.results);
+          } else {
+            showMessage('annapurna-message', 'error', escapeHtml(response.message || 'Unable to load Annapurna List.'));
+          }
+        })
+        .withFailureHandler(function (error) {
+          hideLoading();
+          showMessage('annapurna-message', 'error', 'Error: ' + escapeHtml(error.message));
+        })
+        .getAllAnnapurnaData();
+    }
+
+    function searchAnnapurna() {
+      if (!loggedIn) return;
+
+      const searchText = document.getElementById('annapurna-search').value.trim();
+      const searchColumn = document.getElementById('annapurna-column').value;
+
+      if (!searchText) {
+        loadAnnapurna();
+        return;
+      }
+
+      showLoading('Searching Hemtabad Annapurna List...');
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          hideLoading();
+          if (response.success) {
+            renderAnnapurna(response.headers, response.results);
+          } else {
+            showMessage('annapurna-message', 'error', escapeHtml(response.message || 'Search failed.'));
+          }
+        })
+        .withFailureHandler(function (error) {
+          hideLoading();
+          showMessage('annapurna-message', 'error', 'Search error: ' + escapeHtml(error.message));
+        })
+        .searchAnnapurnaData(searchText, searchColumn);
+    }
+
+    function renderAnnapurna(headers, results) {
+      const head = document.getElementById('annapurna-table-head');
+      const body = document.getElementById('annapurna-table-body');
+      const count = document.getElementById('annapurna-count');
+
+      head.innerHTML = '';
+      body.innerHTML = '';
+
+      count.textContent = results.length + ' record' + (results.length === 1 ? '' : 's');
+
+      const headerRow = document.createElement('tr');
+      const rowNoTh = document.createElement('th');
+      rowNoTh.textContent = 'ROW';
+      headerRow.appendChild(rowNoTh);
+
+      headers.forEach(function (header) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        headerRow.appendChild(th);
+      });
+      head.appendChild(headerRow);
+
+      if (!results.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = headers.length + 1;
+        td.style.textAlign = 'center';
+        td.style.padding = '35px';
+        td.style.color = '#667085';
+        td.textContent = 'No matching data found.';
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+      }
+
+      results.forEach(function (item) {
+        const tr = document.createElement('tr');
+
+        const rowNo = document.createElement('td');
+        rowNo.textContent = item.rowNumber;
+        tr.appendChild(rowNo);
+
+        item.data.forEach(function (value) {
+          const td = document.createElement('td');
+          td.textContent = value == null ? '' : value;
+          tr.appendChild(td);
+        });
+
+        body.appendChild(tr);
+      });
+    }
+
+    /* =====================================================
+       LOGOUT
+    ===================================================== */
+
+    function logout() {
+
+      loggedIn = false;
+      otpToken = '';
+
+      currentCustomer = null;
+
+      const loginForm = document.querySelector('#login-page form');
+      if (loginForm) loginForm.style.display = '';
+
+      const otpPanel = document.getElementById('otp-panel');
+      if (otpPanel) otpPanel.classList.remove('show');
+
+      const otpInput = document.getElementById('login-otp');
+      if (otpInput) otpInput.value = '';
+
+      const usernameInput = document.getElementById('login-username');
+      const passwordInput = document.getElementById('login-password');
+      const captchaInput = document.getElementById('captcha-input');
+
+      if (usernameInput) {
+        usernameInput.disabled = false;
+        usernameInput.value = '';
+      }
+
+      if (passwordInput) {
+        passwordInput.disabled = false;
+        passwordInput.value = '';
+      }
+
+      if (captchaInput) {
+        captchaInput.disabled = false;
+        captchaInput.value = '';
+      }
+
+      const customerTable = document.getElementById('customer-table-body');
+      if (customerTable) customerTable.innerHTML = '';
+
+      const annapurnaTable = document.getElementById('annapurna-table-body');
+      if (annapurnaTable) annapurnaTable.innerHTML = '';
+
+
+      showPage(
+        'home-page'
+      );
+
+    }
+
+
+    /* =====================================================
+       SEARCH ENTER
+    ===================================================== */
+
+    function searchEnter(event) {
+
+      if (
+        event.key === 'Enter'
+      ) {
+
+        searchCustomers();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       LOAD CUSTOMERS
+    ===================================================== */
+
+    function loadCustomers() {
+
+      if (!loggedIn) {
+
+        return;
+
+      }
+
+
+      showLoading(
+        'Loading customers...'
+      );
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function (response) {
+
+            hideLoading();
+
+
+            if (
+              response.success
+            ) {
+
+              renderCustomers(
+                response.data
+              );
+
+            } else {
+
+              showMessage(
+                'official-message',
+                'error',
+                'Unable to load customers.'
+              );
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function (error) {
+
+            hideLoading();
+
+
+            showMessage(
+              'official-message',
+              'error',
+              'Error: ' +
+              escapeHtml(
+                error.message
+              )
+            );
+
+          }
+        )
+
+        .getAllCustomers();
+
+    }
+
+
+    /* =====================================================
+       SEARCH CUSTOMERS
+    ===================================================== */
+
+    function searchCustomers() {
+
+      if (!loggedIn) {
+
+        return;
+
+      }
+
+
+      const query =
+        document
+          .getElementById(
+            'customer-search'
+          )
+          .value
+          .trim();
+
+
+      showLoading(
+        'Searching customers...'
+      );
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function (response) {
+
+            hideLoading();
+
+
+            if (
+              response.success
+            ) {
+
+              renderCustomers(
+                response.data
+              );
+
+            } else {
+
+              showMessage(
+                'official-message',
+                'error',
+                'Search failed.'
+              );
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function (error) {
+
+            hideLoading();
+
+
+            showMessage(
+              'official-message',
+              'error',
+              'Search error: ' +
+              escapeHtml(
+                error.message
+              )
+            );
+
+          }
+        )
+
+        .searchCustomers(query);
+
+    }
+
+
+    /* =====================================================
+       RENDER CUSTOMER TABLE
+    ===================================================== */
+
+    function renderCustomers(customers) {
+
+      const tbody =
+        document.getElementById(
+          'customer-table-body'
+        );
+
+
+      tbody.innerHTML = '';
+
+
+      document
+        .getElementById(
+          'customer-count'
+        )
+        .textContent =
+        customers.length +
+        ' customer record' +
+        (
+          customers.length === 1
+            ? ''
+            : 's'
+        );
+
+
+      if (
+        customers.length === 0
+      ) {
+
+        tbody.innerHTML =
+          '<tr>' +
+          '<td colspan="6" ' +
+          'style="text-align:center;' +
+          'padding:35px;color:#667085;">' +
+          'No customers found.' +
+          '</td>' +
+          '</tr>';
+
+        return;
+
+      }
+
+
+      customers.forEach(
+        function (customer) {
+
+          const tr =
+            document.createElement('tr');
+
+
+          tr.innerHTML =
+
+            '<td><strong>' +
+            escapeHtml(
+              customer.accountNo
+            ) +
+            '</strong></td>' +
+
+            '<td>' +
+            escapeHtml(
+              customer.fullName
+            ) +
+            '</td>' +
+
+            '<td>' +
+            escapeHtml(
+              customer.mobileNumber
+            ) +
+            '</td>' +
+
+            '<td>' +
+            escapeHtml(
+              customer.ifscCode
+            ) +
+            '</td>' +
+
+            '<td>' +
+            escapeHtml(
+              customer.branchName
+            ) +
+            '</td>' +
+
+            '<td>' +
+
+            '<div class="table-actions">' +
+
+            '<button ' +
+            'class="small-btn detail-btn" ' +
+            'onclick=\'viewCustomer(' +
+            JSON.stringify(customer)
+              .replace(/'/g, '&#39;') +
+            ')\'>Get Detail</button>' +
+
+            '<button ' +
+            'class="small-btn edit-btn" ' +
+            'onclick=\'editCustomer(' +
+            JSON.stringify(customer)
+              .replace(/'/g, '&#39;') +
+            ')\'>Update</button>' +
+
+            '</div>' +
+
+            '</td>';
+
+
+          tbody.appendChild(tr);
+
+        }
+      );
+
+    }
+
+
+    /* =====================================================
+       VIEW CUSTOMER
+    ===================================================== */
+
+    function viewCustomer(customer) {
+
+      currentCustomer =
+        customer;
+
+
+      const container =
+        document.getElementById(
+          'detail-content'
+        );
+
+
+      const details = [
+
+        ['Account No', customer.accountNo],
+
+        ['IFSC Code', customer.ifscCode],
+
+        ['Branch Name', customer.branchName],
+
+        ['Full Name', customer.fullName],
+
+        ['Date of Birth', customer.dob],
+
+        ['Aadhaar No', customer.aadhaarNo],
+
+        ['Guardian Name', customer.guardianName],
+
+        ['Relationship', customer.relationship],
+
+        ['Gender', customer.gender],
+
+        ['Mobile Number', customer.mobileNumber],
+
+        ['Village/Town', customer.village],
+
+        ['Post Office', customer.postOffice],
+
+        ['Police Station', customer.policeStation],
+
+        ['District', customer.district],
+
+        ['State', customer.state],
+
+        ['PIN Code', customer.pinCode],
+
+        ['Created At', customer.createdAt],
+
+        ['Updated At', customer.updatedAt]
+
+      ];
+
+
+      container.innerHTML =
+        details
+          .map(
+            function (item) {
+
+              return (
+
+                '<div class="detail-item">' +
+
+                '<div class="detail-label">' +
+                escapeHtml(item[0]) +
+                '</div>' +
+
+                '<div class="detail-value">' +
+                escapeHtml(
+                  item[1] || '—'
+                ) +
+                '</div>' +
+
+                '</div>'
+
+              );
+
+            }
+          )
+          .join('');
+
+
+      document
+        .getElementById(
+          'detail-modal'
+        )
+        .classList.add('show');
+
+    }
+
+
+    /* =====================================================
+       CLOSE DETAIL
+    ===================================================== */
+
+    function closeDetail() {
+
+      document
+        .getElementById(
+          'detail-modal'
+        )
+        .classList.remove('show');
+
+    }
+
+
+    /* =====================================================
+       EDIT CUSTOMER
+    ===================================================== */
+
+    function editCustomer(customer) {
+
+      currentCustomer =
+        customer;
+
+
+      fillUpdateForm(
+        customer
+      );
+
+
+      document
+        .getElementById(
+          'update-message'
+        )
+        .innerHTML = '';
+
+
+      const photoInput =
+        document.getElementById('update-photo');
+
+      if (photoInput) {
+
+        photoInput.value = '';
+
+      }
+
+
+      const photoNote =
+        document.getElementById('update-photo-note');
+
+      if (photoNote) {
+
+        photoNote.textContent =
+          customer.hasPhoto
+            ? 'A photo is already on file. Choose a new one only if you want to replace it.'
+            : 'No photo on file yet.';
+
+      }
+
+
+      document
+        .getElementById(
+          'update-modal'
+        )
+        .classList.add('show');
+
+    }
+
+
+    /* =====================================================
+       EDIT FROM DETAIL
+    ===================================================== */
+
+    function openUpdateFromDetail() {
+
+      if (
+        currentCustomer
+      ) {
+
+        closeDetail();
+
+        editCustomer(
+          currentCustomer
+        );
+
+      }
+
+    }
+
+
+    /* =====================================================
+       FILL UPDATE FORM
+    ===================================================== */
+
+    function fillUpdateForm(customer) {
+
+      const form =
+        document.getElementById(
+          'update-form'
+        );
+
+
+      FIELDS.forEach(
+        function (field) {
+
+          if (field.readonly) {
+
+            return;
+
+          }
+
+
+          const el =
+            form.querySelector(
+              '[name="' +
+              field.key +
+              '"]'
+            );
+
+
+          if (el) {
+
+            el.value =
+              customer[field.key] || '';
+
+          }
+
+        }
+      );
+
+    }
+
+
+    /* =====================================================
+       UPDATE CUSTOMER
+    ===================================================== */
+
+    function submitUpdate(event) {
+
+      event.preventDefault();
+
+
+      if (
+        !currentCustomer
+      ) {
+
+        return;
+
+      }
+
+
+      clearMessage(
+        'update-message'
+      );
+
+
+      const data =
+        getFormData(
+          'update-form'
+        );
+
+
+      const errors =
+        validateForm(data);
+
+
+      if (errors.length > 0) {
+
+        showErrors(
+          'update-message',
+          errors
+        );
+
+        return;
+
+      }
+
+
+      data.originalAccountNo =
+        currentCustomer.accountNo;
+
+
+      function sendUpdate() {
+
+        showLoading(
+          'Updating customer...'
+        );
+
+
+        google.script.run
+
+          .withSuccessHandler(
+            function (response) {
+
+              hideLoading();
+
+
+              if (
+                response.success
+              ) {
+
+                currentCustomer =
+                  response.data;
+
+
+                showMessage(
+                  'update-message',
+                  'success',
+                  escapeHtml(
+                    response.message
+                  )
+                );
+
+
+                const photoInput =
+                  document.getElementById('update-photo');
+
+                if (photoInput) {
+
+                  photoInput.value = '';
+
+                }
+
+
+                loadCustomers();
+
+
+                setTimeout(
+                  function () {
+
+                    closeUpdate();
+
+                    viewCustomer(
+                      currentCustomer
+                    );
+
+                  },
+                  600
+                );
+
+
+              } else {
+
+                showErrors(
+                  'update-message',
+                  response.errors ||
+                  ['Update failed.']
+                );
+
+              }
+
+            }
+          )
+
+          .withFailureHandler(
+            function (error) {
+
+              hideLoading();
+
+
+              showMessage(
+                'update-message',
+                'error',
+                'Error: ' +
+                escapeHtml(
+                  error.message
+                )
+              );
+
+            }
+          )
+
+          .updateCustomer(data);
+
+      }
+
+
+      const photoInput =
+        document.getElementById('update-photo');
+
+      const photoFile =
+        photoInput &&
+        photoInput.files &&
+        photoInput.files[0];
+
+
+      if (photoFile) {
+
+        compressImageToJpeg(photoFile, 900, 0.75)
+
+          .then(function (dataUrl) {
+
+            const commaIndex =
+              dataUrl.indexOf(',');
+
+
+            data.photoBase64 =
+              commaIndex === -1
+                ? dataUrl
+                : dataUrl.substring(commaIndex + 1);
+
+
+            data.photoMimeType = 'image/jpeg';
+
+
+            sendUpdate();
+
+          })
+
+          .catch(function () {
+
+            showMessage(
+              'update-message',
+              'error',
+              'Could not process the selected photo. Please try a different image (JPG or PNG works best).'
+            );
+
+          });
+
+      } else {
+
+        sendUpdate();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       COMPRESS PHOTO BEFORE UPLOAD
+       Phone-camera photos are often several MB, which can
+       silently fail to reach the server or bloat the PDF.
+       This resizes to a reasonable max dimension and
+       re-encodes as JPEG before it ever leaves the browser.
+    ===================================================== */
+
+    function compressImageToJpeg(file, maxDimension, quality) {
+
+      return new Promise(function (resolve, reject) {
+
+        const reader = new FileReader();
+
+
+        reader.onload = function () {
+
+          const img = new Image();
+
+
+          img.onload = function () {
+
+            let width = img.naturalWidth || img.width;
+
+            let height = img.naturalHeight || img.height;
+
+
+            if (!width || !height) {
+
+              reject(
+                new Error('Unreadable image dimensions.')
+              );
+
+              return;
+
+            }
+
+
+            if (width > maxDimension || height > maxDimension) {
+
+              if (width >= height) {
+
+                height = Math.round(
+                  height * (maxDimension / width)
+                );
+
+                width = maxDimension;
+
+              } else {
+
+                width = Math.round(
+                  width * (maxDimension / height)
+                );
+
+                height = maxDimension;
+
+              }
+
+            }
+
+
+            const canvas =
+              document.createElement('canvas');
+
+            canvas.width = width;
+
+            canvas.height = height;
+
+
+            const ctx =
+              canvas.getContext('2d');
+
+            ctx.drawImage(img, 0, 0, width, height);
+
+
+            let dataUrl;
+
+            try {
+
+              dataUrl =
+                canvas.toDataURL('image/jpeg', quality);
+
+            } catch (err) {
+
+              reject(err);
+
+              return;
+
+            }
+
+
+            resolve(dataUrl);
+
+          };
+
+
+          img.onerror = function () {
+
+            reject(
+              new Error('Could not decode the selected image.')
+            );
+
+          };
+
+
+          img.src = String(reader.result || '');
+
+        };
+
+
+        reader.onerror = function () {
+
+          reject(
+            new Error('Could not read the selected photo.')
+          );
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+      });
+
+    }
+
+
+    /* =====================================================
+       CLOSE UPDATE
+    ===================================================== */
+
+    function closeUpdate() {
+
+      document
+        .getElementById(
+          'update-modal'
+        )
+        .classList.remove('show');
+
+    }
+
+
+    /* =====================================================
+       PDF
+    ===================================================== */
+
+    function downloadPDF() {
+
+      if (
+        !currentCustomer
+      ) {
+
+        return;
+
+      }
+
+
+      showLoading(
+        'Generating A4 PDF...'
+      );
+
+
+      google.script.run
+
+        .withSuccessHandler(
+          function (response) {
+
+            hideLoading();
+
+
+            if (
+              !response.success
+            ) {
+
+              showMessage(
+                'official-message',
+                'error',
+                escapeHtml(
+                  response.message
+                )
+              );
+
+              return;
+
+            }
+
+
+            const link =
+              document.createElement(
+                'a'
+              );
+
+
+            link.href =
+              'data:application/pdf;base64,' +
+              response.base64;
+
+
+            link.download =
+              response.fileName;
+
+
+            document
+              .body
+              .appendChild(link);
+
+
+            link.click();
+
+
+            document
+              .body
+              .removeChild(link);
+
+
+            if (
+              response.warning
+            ) {
+
+              showMessage(
+                'official-message',
+                'error',
+                escapeHtml(
+                  response.warning
+                )
+              );
+
+            }
+
+          }
+        )
+
+        .withFailureHandler(
+          function (error) {
+
+            hideLoading();
+
+
+            showMessage(
+              'official-message',
+              'error',
+              'PDF error: ' +
+              escapeHtml(
+                error.message
+              )
+            );
+
+          }
+        )
+
+        .generateCustomerPDF(
+          currentCustomer.accountNo
+        );
+
+    }
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ===================================================== */
+
+    function escapeHtml(value) {
+
+      return String(
+        value === null ||
+          value === undefined
+          ? ''
+          : value
+      )
+
+        .replace(
+          /&/g,
+          '&amp;'
+        )
+
+        .replace(
+          /</g,
+          '&lt;'
+        )
+
+        .replace(
+          />/g,
+          '&gt;'
+        )
+
+        .replace(
+          /"/g,
+          '&quot;'
+        )
+
+        .replace(
+          /'/g,
+          '&#039;'
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE MODALS WHEN CLICKING OUTSIDE
+    ===================================================== */
+
+    document.addEventListener(
+      'click',
+      function (event) {
+
+        const detailModal =
+          document.getElementById(
+            'detail-modal'
+          );
+
+
+        const updateModal =
+          document.getElementById(
+            'update-modal'
+          );
+
+
+        if (
+          event.target ===
+          detailModal
+        ) {
+
+          closeDetail();
+
+        }
+
+
+        if (
+          event.target ===
+          updateModal
+        ) {
+
+          closeUpdate();
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>
